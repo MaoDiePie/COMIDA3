@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExoticBites | Recetas Extravagantes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;700&family=Outfit:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #08080a;
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scrollbar-width: thin;
+            scrollbar-color: var(--neon-pink) var(--bg-dark);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: 'Bangers', cursive; letter-spacing: 2px; }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8, 8, 10, 0.8);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px var(--neon-cyan);
+            text-decoration: none;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: 2px solid var(--neon-pink);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 30px;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            box-shadow: 0 0 15px var(--neon-pink);
+            transform: translateY(-3px);
+        }
+
+        .badge {
+            position: absolute;
+            top: -10px;
+            right: -5px;
+            background: var(--neon-cyan);
+            color: #000;
+            font-weight: bold;
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 50%;
+        }
+
+        /* --- Hero & Ribbon --- */
+        .hero {
+            padding: 150px 5% 60px;
+            text-align: center;
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 10vw, 8rem);
+            line-height: 0.9;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--neon-pink), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ribbon-container {
+            width: 100vw;
+            background: var(--neon-pink);
+            padding: 15px 0;
+            margin-left: calc(-50vw + 50%);
+            overflow: hidden;
+            white-space: nowrap;
+            transform: rotate(-2deg);
+            margin-top: 50px;
+        }
+
+        .ribbon-track {
+            display: inline-block;
+            animation: scroll 20s linear infinite;
+        }
+
+        .ribbon-track span {
+            font-family: 'Bangers';
+            font-size: 1.5rem;
+            color: #000;
+            padding: 0 40px;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* --- Grid & Cards --- */
+        .container { padding: 80px 5%; }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 40px;
+            color: var(--neon-cyan);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--glass);
+            border-radius: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-content { padding: 25px; }
+
+        .tag {
+            background: var(--neon-pink);
+            color: #000;
+            font-size: 0.7rem;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .btn-main {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            font-family: 'Outfit';
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-main:hover {
+            background: var(--neon-cyan);
+            color: #000;
+        }
+
+        /* --- Side Drawer (Cart) --- */
+        .drawer {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 350px;
+            height: 100%;
+            background: #0d0d12;
+            z-index: 2000;
+            padding: 40px 25px;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drawer.active { right: 0; }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #15151a;
+            width: 100%;
+            max-width: 700px;
+            max-height: 90vh;
+            border-radius: 30px;
+            padding: 40px;
+            overflow-y: auto;
+            position: relative;
+            border: 2px solid var(--neon-pink);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--neon-pink);
+        }
+
+        /* --- Form --- */
+        .form-group { margin-bottom: 20px; }
+        input {
+            width: 100%;
+            background: var(--glass);
+            border: 1px solid var(--glass);
+            padding: 15px;
+            border-radius: 15px;
+            color: #fff;
+            outline: none;
+        }
+        input:focus { border-color: var(--neon-cyan); }
+
+        @media (max-width: 768px) {
+            .drawer { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">EXOTICBITES</a>
+        <div class="nav-icons">
+            <button class="icon-btn" onclick="addFavorite()">❤ <span id="fav-count">0</span></button>
+            <button class="icon-btn" onclick="toggleCart()">🛒 <span id="cart-badge" class="badge">0</span></button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>COOK THE<br>IMPOSSIBLE</h1>
+            <p>La guía definitiva para paladares extravagantes y mentes cibernéticas.</p>
+            <div class="ribbon-container">
+                <div class="ribbon-track">
+                    <span>HELADO DE NITROGENO NEGRO</span> <span>PIZZA DE ORO 24K</span> <span>RAMEN FLUORESCENTE</span> <span>SUSHI DE FRUTAS EXOTICAS</span>
+                    <span>HELADO DE NITROGENO NEGRO</span> <span>PIZZA DE ORO 24K</span> <span>RAMEN FLUORESCENTE</span> <span>SUSHI DE FRUTAS EXOTICAS</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">RECETAS DE OTRO MUNDO</h2>
+            <div class="grid" id="recipes-grid"></div>
+        </section>
+
+        <section class="container" style="background: #0d0d12;">
+            <h2 class="section-title">EQUIPO Y SUMINISTROS</h2>
+            <div class="grid" id="products-grid"></div>
+        </section>
+
+        <section class="container">
+            <div class="card" style="max-width: 600px; margin: 0 auto; padding: 40px;">
+                <h2 style="font-family: 'Bangers'; font-size: 2.5rem; text-align: center;">ÚNETE AL CLAN</h2>
+                <form id="regForm" onsubmit="event.preventDefault(); alert('Bienvenido al futuro de la cocina');">
+                    <div class="form-group"><input type="text" placeholder="Nombre de Usuario" required></div>
+                    <div class="form-group"><input type="email" placeholder="Email @cyber" required></div>
+                    <button class="btn-main" style="background: var(--neon-pink); color: #000; border: none;">ACCESO TOTAL</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div id="cart-drawer" class="drawer">
+        <h2 style="font-size: 2.5rem; margin-bottom: 20px; color: var(--neon-pink);">TU PEDIDO</h2>
+        <div id="cart-items" style="flex-grow: 1; overflow-y: auto;"></div>
+        <div style="border-top: 2px solid var(--neon-cyan); padding-top: 20px; margin-top: 20px;">
+            <h3 style="display: flex; justify-content: space-between;">TOTAL: <span id="cart-total">$0.00</span></h3>
+            <button class="btn-main" onclick="toggleCart()">CERRAR</button>
+        </div>
+    </div>
+
+    <div id="modal" class="modal-overlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-modal" onclick="closeModal(null)">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // DATA CENTRALIZADA
+        const recipes = [
+            {
+                id: 1,
+                title: "Ramen de Neón",
+                tag: "Efecto Visual",
+                img: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
+                ingredients: ["Fideos alcalinos", "Vitamina B2 (Riboflavina)", "Caldo Dashi", "Huevo curado en soja"],
+                steps: ["Hierve los fideos de forma tradicional.", "Disuelve 100mg de Riboflavina en el caldo caliente.", "Monta el plato bajo una luz UV para ver el brillo.", "Añade toppings al gusto."]
+            },
+            {
+                id: 2,
+                title: "Esferas de Lava",
+                tag: "Textura Rara",
+                img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=800&q=80",
+                ingredients: ["Alginato de sodio", "Cloruro de calcio", "Zumo de fruta roja", "Polvo de oro comestible"],
+                steps: ["Mezcla el zumo con el alginato.", "Crea gotas y lánzalas al baño de calcio.", "Espera 2 minutos hasta que se forme la piel.", "Enjuaga en agua limpia."]
+            },
+            {
+                id: 3,
+                title: "Postre Fractal",
+                tag: "Forma Rara",
+                img: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80",
+                ingredients: ["Chocolate blanco", "Colorante magenta", "Molde 3D impreso", "Crocante de pistacho"],
+                steps: ["Atempera el chocolate a 29°C.", "Vierte en el molde con estructura fractal.", "Congela por 40 minutos.", "Desmolda con guantes térmicos."]
+            }
+        ];
+
+        const products = [
+            { id: 101, name: "Kit de Esferificación", price: 45.00, img: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80", desc: "Todo lo necesario para crear perlas moleculares." },
+            { id: 102, name: "Gafas Cyber-Chef", price: 89.00, img: "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=400&q=80", desc: "Protección UV con estilo para tus platos neón." },
+            { id: 103, name: "Extracto de Nebulosa", price: 25.50, img: "https://images.unsplash.com/photo-1514328537441-bd3312688b9c?auto=format&fit=crop&w=400&q=80", desc: "Sirope brillante con sabor a moras y estrellas." }
+        ];
+
+        let cart = [];
+        let favorites = 0;
+
+        // RENDERIZADO
+        function init() {
+            const recipeGrid = document.getElementById('recipes-grid');
+            recipeGrid.innerHTML = recipes.map(r => `
+                <div class="card">
+                    <img src="${r.img}" class="card-img" alt="${r.title}">
+                    <div class="card-content">
+                        <span class="tag">${r.tag}</span>
+                        <h3 style="font-size: 2rem; margin: 10px 0;">${r.title}</h3>
+                        <button class="btn-main" onclick="openRecipe(${r.id})">VER RECETA COMPLETA</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const productGrid = document.getElementById('products-grid');
+            productGrid.innerHTML = products.map(p => `
+                <div class="card">
+                    <img src="${p.img}" class="card-img" style="height: 180px;">
+                    <div class="card-content">
+                        <h3 style="font-size: 1.5rem;">${p.name}</h3>
+                        <p style="color: var(--neon-cyan);">$${p.price.toFixed(2)}</p>
+                        <button class="btn-main" onclick="openProduct(${p.id})">DESCRIPCIÓN</button>
+                        <button class="btn-main" style="background: var(--neon-pink); color: #000; border: none; margin-top: 10px;" onclick="addToCart(${p.id})">AÑADIR AL CARRITO</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // FUNCIONALIDADES
+        function openRecipe(id) {
+            const recipe = recipes.find(r => r.id === id);
+            const body = document.getElementById('modal-body');
+            body.innerHTML = `
+                <h2 style="font-size: 3rem; color: var(--neon-cyan);">${recipe.title}</h2>
+                <div style="margin: 20px 0;">
+                    <h4 style="color: var(--neon-pink);">INGREDIENTES</h4>
+                    <ul>${recipe.ingredients.map(ing => `<li>${ing}</li>`).join('')}</ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--neon-pink);">PREPARACIÓN</h4>
+                    <ol style="padding-left: 20px;">${recipe.steps.map(step => `<li style="margin-bottom:10px">${step}</li>`).join('')}</ol>
+                </div>
+            `;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function openProduct(id) {
+            const prod = products.find(p => p.id === id);
+            const body = document.getElementById('modal-body');
+            body.innerHTML = `
+                <h2 style="font-size: 3rem; color: var(--neon-pink);">${prod.name}</h2>
+                <p style="font-size: 1.2rem; margin: 20px 0;">${prod.desc}</p>
+                <button class="btn-main" onclick="addToCart(${prod.id}); closeModal(null)">COMPRAR AHORA ($${prod.price})</button>
+            `;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function closeModal(e) {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('active');
+        }
+
+        function addToCart(id) {
+            const prod = products.find(p => p.id === id);
+            cart.push(prod);
+            updateCart();
+            // Animación visual al icono
+            document.getElementById('cart-badge').style.transform = 'scale(1.5)';
+            setTimeout(() => document.getElementById('cart-badge').style.transform = 'scale(1)', 200);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const list = document.getElementById('cart-items');
+            const totalDisplay = document.getElementById('cart-total');
+            const badge = document.getElementById('cart-badge');
+            
+            badge.innerText = cart.length;
+            
+            let total = 0;
+            list.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <b>$${item.price}</b>
+                            <button onclick="removeFromCart(${index})" style="background:none; border:none; color:red; cursor:pointer;">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            totalDisplay.innerText = `$${total.toFixed(2)}`;
+        }
+
+        function addFavorite() {
+            favorites++;
+            document.getElementById('fav-count').innerText = favorites;
+        }
+
+        init();
+    </script>
+</body>
+</html>
